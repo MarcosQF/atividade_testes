@@ -1,0 +1,31 @@
+[project]
+name = "atividade-testes"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Marcos Queiroz",email = "marcosamfq123@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "pytest (>=8.4.2,<9.0.0)",
+    "taskipy (>=1.14.1,<2.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "atividade_testes", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+
+[tool.pytest.ini_options]
+pythonpath = "."
+addopts = "-p no:warnings"
+
+[tool.taskipy.tasks]
+test = 'pytest -s -x --cov=atividade_testes -vv'
+post_test = 'coverage html'
+
